@@ -1,115 +1,111 @@
-import os
+"""Streamlit chat front end for the support desk."""
+
+from __future__ import annotations
+
+from html import escape
+
 import streamlit as st
-from dotenv import load_dotenv
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
 
-load_dotenv()
+from wellness_desk.config import load_settings
+from wellness_desk.desk import respond
+from wellness_desk.knowledge import load_documents
+from wellness_desk.retrieval import KnowledgeBase, make_embeddings
+from wellness_desk.tickets import TicketStore
 
-# Page Config Styling
-st.set_page_config(
-    page_title="Maison Hygia AI Support & Fellowship Desk",
-    page_icon="🌿",
-    layout="centered"
-)
+BRAND = "Hearthleaf Wellness"
+QUICK_PROMPTS = {
+    "Hydration serum": "Tell me about the Glow Hydration Serum",
+    "Return policy": "What is your return policy?",
+    "Sleep tincture directions": "How do I use the sleep tincture?",
+}
+WELCOME = f"Hello! I can answer questions about {BRAND} products, shipping and returns."
+
+st.set_page_config(page_title=f"{BRAND} support", page_icon="🌿", layout="centered")
+settings = load_settings()
+
 
 @st.cache_resource
-def load_kb():
-    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-    if os.path.exists("faiss_index"):
-        return FAISS.load_local("faiss_index", embeddings, allow_dangerous_deserialization=True)
-    return None
+def get_knowledge_base() -> KnowledgeBase:
+    embeddings, min_score = make_embeddings(settings.embeddings)
+    return KnowledgeBase(load_documents(settings.documents_dir), embeddings, min_score)
 
-vector_store = load_kb()
 
-# Safety & Medical Guardrail Filter
-def safety_guardrail(query: str) -> bool:
-    critical_triggers = ["suicide", "self-harm", "overdose", "severe chest pain", "bleeding"]
-    q_lower = query.lower()
-    return any(trigger in q_lower for trigger in critical_triggers)
+@st.cache_resource
+def get_tickets() -> TicketStore:
+    return TicketStore(settings.tickets_db)
 
-def retrieve_context(query: str) -> str:
-    if not vector_store:
-        return "Knowledge base not initialized."
-    docs = vector_store.similarity_search(query, k=2)
-    return "\n\n".join([doc.page_content for doc in docs])
 
-def generate_local_rag_response(query: str, context: str) -> str:
-    # Formats the retrieved RAG markdown chunks into a polished support response
-    response = (
-        f"🌿 **Maison Hygia AI Support Desk (Verified RAG Match):**\n\n"
-        f"Based on your query regarding *\"{query}\"*, here are the relevant details from our verified catalog & guidelines:\n\n"
-        f"---\n{context}\n---\n\n"
-        f"*Is there anything specific regarding ingredients, usage instructions, or our shipping policies I can help clarify further?*"
+kb = get_knowledge_base()
+tickets = get_tickets()
+state = st.session_state
+state.setdefault("messages", [{"role": "assistant", "content": WELCOME}])
+
+
+def open_ticket(reason: str) -> None:
+    last_user = next((m["content"] for m in reversed(state.messages) if m["role"] == "user"), "")
+    number = tickets.open(reason, last_user, state.messages)
+    state.messages.append(
+        {
+            "role": "assistant",
+            "content": f"Ticket #{number} saved for the support team, with this conversation.",
+        }
     )
-    return response
 
-# --- UI Layout ---
-st.markdown("# 🌿 Maison Hygia AI")
-st.markdown("### *Holistic Wellness Support, Catalog Assistant & Fellowship Desk*")
-st.markdown("---")
 
-# Sidebar Configuration & Escalation Portal
-with st.sidebar:
-    st.markdown("### 🧭 Navigation & Control")
-    st.write("**Role Representation:** Maison Hygia AI Fellowship Desk")
-    
-    if st.button("🚨 Escalate to Human Specialist"):
-        st.session_state.escalated = True
-        
-    if st.session_state.get("escalated", False):
-        st.error("⚠️ **Ticket Escalated:** A clinical support specialist has been pinged and will review your chat transcript shortly.")
-        if st.button("Reset Escalation Status"):
-            st.session_state.escalated = False
-            st.rerun()
-            
-    st.markdown("---")
-    st.markdown("### 💡 Quick Prompts")
-    if st.button("Tell me about the Hydration Serum"):
-        st.session_state.quick_query = "Tell me about the Hygia Glow Hydration Serum"
-    if st.button("What is your return policy?"):
-        st.session_state.quick_query = "What is your return policy?"
-    if st.button("Sleep tincture directions"):
-        st.session_state.quick_query = "How do I use the sleep tincture?"
-
-# Initialize Chat State History
-if "messages" not in st.session_state:
-    st.session_state.messages = [
-        {"role": "assistant", "content": "Hello and welcome to Maison Hygia. How may I support your wellness journey or assist you with our catalog today?"}
-    ]
-
-# Display Chat History
-for message in st.session_state.messages:
+def show(message: dict) -> None:
     with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-
-# Capture User Input (including Sidebar quick buttons)
-prompt = st.chat_input("Ask a wellness question or search catalog...")
-if "quick_query" in st.session_state and st.session_state.quick_query:
-    prompt = st.session_state.quick_query
-    st.session_state.quick_query = None
-
-if prompt:
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.markdown(prompt)
-        
-    with st.chat_message("assistant"):
-        if safety_guardrail(prompt):
-            response_text = (
-                "⚠️ **Safety Notice:** We care deeply about your well-being. Because your input mentions critical symptoms "
-                "or distress, automated responses are disabled. Please reach out to emergency services immediately, or click "
-                "**'Escalate to Human Specialist'** in the sidebar to talk with our clinical team."
-            )
-            st.markdown(response_text)
-        elif "human" in prompt.lower() or "agent" in prompt.lower() or "specialist" in prompt.lower():
-            response_text = "I am transferring your session to a human wellness expert right now. Please stand by."
-            st.session_state.escalated = True
-            st.markdown(response_text)
+        if message["role"] == "user":
+            st.text(message["content"])  # plain text: user input is never rendered as markdown
         else:
-            with st.spinner("Searching Maison Hygia knowledge base..."):
-                context = retrieve_context(prompt)
-                response_text = generate_local_rag_response(prompt, context)
-            st.markdown(response_text)
-            
-        st.session_state.messages.append({"role": "assistant", "content": response_text})
+            st.markdown(message["content"])
+        for src in message.get("sources", []):
+            with st.expander(f"{src['heading']}  ·  similarity {src['score']:.2f}"):
+                st.markdown(escape(src["body"]).replace("\n", "  \n"))
+
+
+with st.sidebar:
+    st.markdown(f"### {BRAND}")
+    st.caption("Fictional brand, sample data.")
+    if st.button("Talk to a person", width="stretch"):
+        open_ticket("customer clicked 'Talk to a person'")
+    st.markdown("### Quick questions")
+    picked = None
+    for label, question in QUICK_PROMPTS.items():
+        if st.button(label, width="stretch"):
+            picked = question
+    st.divider()
+    st.caption(
+        f"{kb.size} document sections indexed · {settings.embeddings} embeddings. "
+        "Answers are passages from the documents; nothing is generated."
+    )
+
+st.title(f"{BRAND} support")
+st.caption("Product, shipping and returns questions. Not medical advice.")
+
+for i, message in enumerate(state.messages):
+    show(message)
+    is_last = i == len(state.messages) - 1
+    if is_last and message.get("offer") and st.button("Ask a person to follow up", key=f"offer{i}"):
+        message["offer"] = None
+        open_ticket(f"offered after: {message['route']}")
+        st.rerun()
+
+prompt = st.chat_input("Ask about a product, shipping or returns")
+query = picked or prompt
+if query:
+    reply = respond(query, kb)
+    state.messages.append({"role": "user", "content": query})
+    state.messages.append(
+        {
+            "role": "assistant",
+            "content": reply.text,
+            "route": reply.decision.route.value,
+            "offer": reply.offer_human,
+            "sources": [
+                {"heading": h.heading, "body": h.body, "score": h.score} for h in reply.sources
+            ],
+        }
+    )
+    if reply.open_ticket:
+        open_ticket("customer asked for a person")
+    st.rerun()

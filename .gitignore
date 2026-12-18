@@ -1,3 +1,13 @@
-.env 
-venv/ 
-faiss_index/ 
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# built or written at runtime
+faiss_index/
+db/
+
+# tooling caches
+.pytest_cache/
+.ruff_cache/
