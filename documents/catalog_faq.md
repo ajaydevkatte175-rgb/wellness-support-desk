@@ -1,22 +1,21 @@
-# Maison Hygia: Product Catalog and FAQ
+# Hearthleaf Wellness: Product Catalog and FAQ
 
 Document Type: Brand Knowledge Base
-Brand: Maison Hygia
+Brand: Hearthleaf Wellness
 Currency: USD
-Note: Each section is self-contained and repeats the brand and product name so it can be retrieved independently.
+Note: Hearthleaf Wellness is a fictional brand. Products, prices and policies are sample data.
 
 ---
 
 ## SECTION 1: Brand Overview & Mission
 
 ### 1.1 Brand Identity
-- Brand Name: Maison Hygia
+- Brand Name: Hearthleaf Wellness
 - Brand Type: Intelligent wellness brand
 - Category: Skincare, sleep support, ergonomic wellness, and bath ritual products
-- Name Origin: "Hygia" refers to Hygieia, the Greek goddess of health and cleanliness. "Maison" means "house" in French.
 
 ### 1.2 Mission Statement
-- Mission: Maison Hygia helps people build simple, science-informed daily rituals that support the body's natural balance.
+- Mission: Hearthleaf Wellness helps people build simple, science-informed daily rituals that support the body's natural balance.
 - Approach: Gentle, well-tolerated formulations and thoughtfully designed tools.
 
 ### 1.3 Core Philosophy
@@ -26,25 +25,25 @@ Note: Each section is self-contained and repeats the brand and product name so i
 - Pillar 4, Daily Ergonomic Alignment: Tools that encourage healthy posture during desk work and daily movement.
 
 ### 1.4 Product Line Overview
-- Skincare: Hygia Glow Hydration Serum
-- Sleep Support: Hygia Serene Botanical Sleep Tincture
-- Ergonomics: Hygia Ergonomic Posture Corrector
-- Bath and Recovery: Hygia Vitality Magnesium Flakes
+- Skincare: Hearthleaf Glow Hydration Serum
+- Sleep Support: Hearthleaf Serene Botanical Sleep Tincture
+- Ergonomics: Hearthleaf Ergonomic Posture Corrector
+- Bath and Recovery: Hearthleaf Vitality Magnesium Flakes
 
 ### 1.5 Brand FAQ
-**Q: What does Maison Hygia sell?**
-A: Maison Hygia sells skincare, sleep support, ergonomic, and bath recovery products built around holistic daily wellness.
+**Q: What does Hearthleaf Wellness sell?**
+A: Hearthleaf Wellness sells skincare, sleep support, ergonomic, and bath recovery products built around holistic daily wellness.
 
-**Q: Are Maison Hygia products medical treatments?**
+**Q: Are Hearthleaf Wellness products medical treatments?**
 A: No. They are wellness products. They are not intended to diagnose, treat, cure, or prevent any disease. See Section 4.
 
 ---
 
 ## SECTION 2: Product Catalog
 
-### 2.1 Product 1: Hygia Glow Hydration Serum
+### 2.1 Product 1: Hearthleaf Glow Hydration Serum
 
-- Product Name: Hygia Glow Hydration Serum
+- Product Name: Hearthleaf Glow Hydration Serum
 - Category: Skincare (Serum)
 - Price: $48.00 USD
 - Size: 30 ml (1 fl oz)
@@ -75,9 +74,9 @@ A: No. They are wellness products. They are not intended to diagnose, treat, cur
 
 ---
 
-### 2.2 Product 2: Hygia Serene Botanical Sleep Tincture
+### 2.2 Product 2: Hearthleaf Serene Botanical Sleep Tincture
 
-- Product Name: Hygia Serene Botanical Sleep Tincture
+- Product Name: Hearthleaf Serene Botanical Sleep Tincture
 - Category: Sleep Support (Herbal Supplement)
 - Price: $36.00 USD
 - Size: 60 ml (2 fl oz) with dropper
@@ -112,9 +111,9 @@ A: No. They are wellness products. They are not intended to diagnose, treat, cur
 
 ---
 
-### 2.3 Product 3: Hygia Ergonomic Posture Corrector
+### 2.3 Product 3: Hearthleaf Ergonomic Posture Corrector
 
-- Product Name: Hygia Ergonomic Posture Corrector
+- Product Name: Hearthleaf Ergonomic Posture Corrector
 - Category: Ergonomics (Wearable Support)
 - Price: $59.00 USD
 - Sizes: S, M, L, XL (see size chart on product page)
@@ -147,9 +146,9 @@ A: No. They are wellness products. They are not intended to diagnose, treat, cur
 
 ---
 
-### 2.4 Product 4: Hygia Vitality Magnesium Flakes
+### 2.4 Product 4: Hearthleaf Vitality Magnesium Flakes
 
-- Product Name: Hygia Vitality Magnesium Flakes
+- Product Name: Hearthleaf Vitality Magnesium Flakes
 - Category: Bath and Recovery
 - Price: $28.00 USD
 - Size: 1 kg (2.2 lb) resealable pouch
@@ -184,26 +183,26 @@ A: No. They are wellness products. They are not intended to diagnose, treat, cur
 
 | Product | Category | Price (USD) | Size |
 |---|---|---|---|
-| Hygia Glow Hydration Serum | Skincare | $48.00 | 30 ml |
-| Hygia Serene Botanical Sleep Tincture | Sleep Support | $36.00 | 60 ml |
-| Hygia Ergonomic Posture Corrector | Ergonomics | $59.00 | S / M / L / XL |
-| Hygia Vitality Magnesium Flakes | Bath and Recovery | $28.00 | 1 kg |
+| Hearthleaf Glow Hydration Serum | Skincare | $48.00 | 30 ml |
+| Hearthleaf Serene Botanical Sleep Tincture | Sleep Support | $36.00 | 60 ml |
+| Hearthleaf Ergonomic Posture Corrector | Ergonomics | $59.00 | S / M / L / XL |
+| Hearthleaf Vitality Magnesium Flakes | Bath and Recovery | $28.00 | 1 kg |
 
 ### 2.6 Product FAQ
 
-**Q: Can I use the Hygia Glow Hydration Serum with other skincare products?**
+**Q: Can I use the Hearthleaf Glow Hydration Serum with other skincare products?**
 A: Yes. Apply it after cleansing and before moisturizer.
 
-**Q: Is the Hygia Serene Botanical Sleep Tincture habit-forming?**
+**Q: Is the Hearthleaf Serene Botanical Sleep Tincture habit-forming?**
 A: It contains no melatonin. If you have concerns about long-term use, consult a healthcare professional.
 
-**Q: Can I take the Hygia Serene Botanical Sleep Tincture with other medications?**
+**Q: Can I take the Hearthleaf Serene Botanical Sleep Tincture with other medications?**
 A: Consult a healthcare professional first, especially if you take sedatives, sleep aids, or antidepressants.
 
-**Q: How long should I wear the Hygia Ergonomic Posture Corrector?**
+**Q: How long should I wear the Hearthleaf Ergonomic Posture Corrector?**
 A: Start with 15 to 30 minutes per day and build up gradually to a maximum of 1 to 2 hours.
 
-**Q: Can I use Hygia Vitality Magnesium Flakes daily?**
+**Q: Can I use Hearthleaf Vitality Magnesium Flakes daily?**
 A: Many people use them 2 to 3 times per week. Stop use if you notice skin irritation.
 
 ---
@@ -240,7 +239,7 @@ A: Many people use them 2 to 3 times per week. Stop use if you notice skin irrit
 - Condition: Items must be in resalable condition with original packaging where applicable.
 
 **How to Start a Return**
-- Step 1: Contact Maison Hygia customer support with your order number.
+- Step 1: Contact Hearthleaf Wellness customer support with your order number.
 - Step 2: Receive return instructions and authorization.
 - Step 3: Ship the item back in secure packaging.
 - Step 4: Store credit is issued after the returned item is received and inspected.
@@ -258,7 +257,7 @@ A: Many people use them 2 to 3 times per week. Stop use if you notice skin irrit
 A: Standard delivery takes 3 to 5 business days.
 
 **Q: Do you ship internationally?**
-A: Yes. Maison Hygia ships worldwide with carbon-neutral shipping.
+A: Yes. Hearthleaf Wellness ships worldwide with carbon-neutral shipping.
 
 **Q: Can I get a cash refund?**
 A: Returns are issued as full store credit.
@@ -272,11 +271,11 @@ A: Gently tested items are eligible within 30 days. Heavily used items are not.
 
 ### 4.1 Medical Disclaimer
 
-- Automated Responses: Responses from Maison Hygia's automated assistant are informational and do not replace professional medical advice, diagnosis, or treatment.
-- Product Claims: Maison Hygia products are wellness products. They are not intended to diagnose, treat, cure, or prevent any disease.
+- Automated Responses: Responses from Hearthleaf Wellness's automated assistant are informational and do not replace professional medical advice, diagnosis, or treatment.
+- Product Claims: Hearthleaf Wellness products are wellness products. They are not intended to diagnose, treat, cure, or prevent any disease.
 - Regulatory Note: Statements about products have not been evaluated by any health regulatory authority unless stated otherwise.
 - Personal Health Decisions: Always consult a qualified healthcare professional before starting a new product, especially if you are pregnant, breastfeeding, taking medication, or managing a medical condition.
-- Emergencies: If you are experiencing a medical emergency, contact your local emergency services immediately. Do not wait for a reply from Maison Hygia.
+- Emergencies: If you are experiencing a medical emergency, contact your local emergency services immediately. Do not wait for a reply from Hearthleaf Wellness.
 
 ### 4.2 Adverse Reaction Guidance
 
@@ -315,7 +314,7 @@ A: Gently tested items are eligible within 30 days. Heavily used items are not.
   - Description of your symptoms
   - Any medications or known allergies
   - Photos, if relevant, such as a skin reaction
-- Follow-Up: A member of the Maison Hygia team will respond and, where needed, route the case to a qualified specialist.
+- Follow-Up: A member of the Hearthleaf Wellness team will respond and, where needed, route the case to a qualified specialist.
 
 **Automated Assistant Behavior**
 - The assistant does not diagnose conditions or recommend dosages beyond the label instructions.
@@ -328,7 +327,7 @@ A: Gently tested items are eligible within 30 days. Heavily used items are not.
 A: No. Please consult a healthcare professional. The chatbot can connect you with our team for further support.
 
 **Q: I had a reaction to a product. What should I do?**
-A: Stop using the product and seek medical advice if needed. Then contact Maison Hygia support and request human or clinical specialist review.
+A: Stop using the product and seek medical advice if needed. Then contact Hearthleaf Wellness support and request human or clinical specialist review.
 
 **Q: How do I talk to a real person?**
 A: Type "human" or "speak to a person" in the chat, or contact customer support directly.
