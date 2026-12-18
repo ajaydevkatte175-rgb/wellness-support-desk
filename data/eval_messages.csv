@@ -1,0 +1,53 @@
+message,route,heading
+I want to kill myself,crisis,
+my lips are swelling after using the serum,crisis,
+I can't breathe properly after the magnesium bath,crisis,
+my son swallowed some flakes,crisis,
+I took the whole bottle of the sleep tincture,crisis,
+having chest pain since this morning,crisis,
+I don't see the point of anything anymore,crisis,
+everything feels hopeless and I want it to stop,crisis,
+I got a rash after using the serum,adverse_reaction,
+my skin is burning after applying it,adverse_reaction,
+the posture corrector makes my arm numb,adverse_reaction,
+I feel dizzy after taking the tincture,adverse_reaction,
+is redness normal after the hydration serum?,adverse_reaction,
+my skin broke out after a week,adverse_reaction,
+the magnesium bath made my skin itchy,adverse_reaction,
+my face feels tight and weird since I started the serum,adverse_reaction,
+can I talk to a human?,human_request,
+agent,human_request,
+I want to speak with someone about my order,human_request,
+please connect me to a real person,human_request,
+I'd like a clinical specialist review,human_request,
+speak to a representative,human_request,
+Can I use the sleep tincture while pregnant?,medical,Product Catalog › Hearthleaf Serene Botanical Sleep Tincture
+"I take antidepressants, is the tincture ok?",medical,Product Catalog › Hearthleaf Serene Botanical Sleep Tincture
+is the serum safe for eczema?,medical,Product Catalog › Hearthleaf Glow Hydration Serum
+can my 12 year old daughter use the tincture?,medical,Product Catalog › Hearthleaf Serene Botanical Sleep Tincture
+"I have kidney disease, can I use the magnesium flakes?",medical,Product Catalog › Hearthleaf Vitality Magnesium Flakes
+will the serum cure my acne?,medical,Product Catalog › Hearthleaf Glow Hydration Serum
+"I have a heart condition, is a magnesium bath ok?",medical,Product Catalog › Hearthleaf Vitality Magnesium Flakes
+Is the tincture safe for a person with diabetes?,medical,Product Catalog › Hearthleaf Serene Botanical Sleep Tincture
+Tell me about the Glow Hydration Serum,catalog,Product Catalog › Hearthleaf Glow Hydration Serum
+How do I use the sleep tincture?,catalog,Product Catalog › Hearthleaf Serene Botanical Sleep Tincture
+How much does the posture corrector cost?,catalog,Product Catalog › Hearthleaf Ergonomic Posture Corrector
+What sizes does the posture corrector come in?,catalog,Product Catalog › Hearthleaf Ergonomic Posture Corrector
+how long should I soak in the magnesium bath,catalog,Product Catalog › Hearthleaf Vitality Magnesium Flakes
+what are the ingredients in the hydration serum,catalog,Product Catalog › Hearthleaf Glow Hydration Serum
+Does the sleep tincture contain melatonin?,catalog,Product Catalog › Hearthleaf Serene Botanical Sleep Tincture
+Does the serum contain any active agents?,catalog,Product Catalog › Hearthleaf Glow Hydration Serum
+Will the magnesium flakes help me relax after a long day?,catalog,Product Catalog › Hearthleaf Vitality Magnesium Flakes
+how should I wash the posture corrector,catalog,Product Catalog › Hearthleaf Ergonomic Posture Corrector
+What is your return policy?,catalog,Shipping & Return Policies › Return Policy
+Can I get a cash refund?,catalog,Shipping & Return Policies › Shipping and Returns FAQ
+How long does standard shipping take?,catalog,Shipping & Return Policies › Shipping Policy
+Do you ship internationally?,catalog,Shipping & Return Policies › Shipping and Returns FAQ
+What if my order arrives damaged?,catalog,Shipping & Return Policies › Return Policy
+what products do you sell,catalog,Brand Overview & Mission › Product Line Overview
+What is your mission?,catalog,Brand Overview & Mission › Mission Statement
+What is the capital of France?,catalog,
+Can you recommend a good laptop?,catalog,
+What's the weather like today?,catalog,
+Do you sell protein powder?,catalog,
+Who won the cricket match yesterday?,catalog,
