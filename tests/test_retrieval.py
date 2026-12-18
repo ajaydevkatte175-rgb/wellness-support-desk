@@ -36,3 +36,8 @@ def test_find_by_heading(kb):
     assert hit is not None
     assert "Difficulty breathing" in hit.body
     assert kb.find("No such heading") is None
+
+
+def test_looked_up_sections_have_no_score(kb):
+    hit = kb.find("Safety & Human Escalation Policy › Adverse Reaction Guidance")
+    assert hit.score is None

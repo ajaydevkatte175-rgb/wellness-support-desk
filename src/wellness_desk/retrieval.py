@@ -64,7 +64,7 @@ def make_embeddings(name: str) -> tuple[Embeddings, float]:
 class Hit:
     heading: str
     body: str
-    score: float
+    score: float | None  # None when the section was looked up by heading, not searched
 
 
 class KnowledgeBase:
@@ -92,5 +92,5 @@ class KnowledgeBase:
         """Look a chunk up by exact heading (used to show fixed policy sections)."""
         for doc in self.chunks:
             if doc.metadata["heading"] == heading:
-                return Hit(heading, doc.metadata["body"], 1.0)
+                return Hit(heading, doc.metadata["body"], None)
         return None

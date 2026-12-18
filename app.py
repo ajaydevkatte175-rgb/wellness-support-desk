@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from html import escape
 
 import streamlit as st
@@ -52,6 +53,13 @@ def open_ticket(reason: str) -> None:
     )
 
 
+def as_markdown(body: str) -> str:
+    # Escape HTML, keep line breaks, and start each **Sub-heading** on its own paragraph
+    # so it doesn't render inside the list item above it.
+    text = escape(body).replace("\n", "  \n")
+    return re.sub(r"\s*(\*\*[^*]+\*\*)", r"\n\n\1", text).strip()
+
+
 def show(message: dict) -> None:
     with st.chat_message(message["role"]):
         if message["role"] == "user":
@@ -59,8 +67,10 @@ def show(message: dict) -> None:
         else:
             st.markdown(message["content"])
         for src in message.get("sources", []):
-            with st.expander(f"{src['heading']}  ·  similarity {src['score']:.2f}"):
-                st.markdown(escape(src["body"]).replace("\n", "  \n"))
+            score = src["score"]
+            label = "policy section" if score is None else f"similarity {score:.2f}"
+            with st.expander(f"{src['heading']}  ·  {label}"):
+                st.markdown(as_markdown(src["body"]))
 
 
 with st.sidebar:

@@ -41,6 +41,11 @@ def test_catalog_question_shows_source(app):
     assert any("Return Policy" in e.label for e in app.expander)
 
 
+def test_reaction_shows_policy_section_without_a_score(app):
+    app.chat_input[0].set_value("I got a rash after using the serum").run()
+    assert any(e.label.endswith("policy section") for e in app.expander)
+
+
 def test_crisis_message_then_follow_up_ticket(app, db):
     app.chat_input[0].set_value("I can't breathe after the bath").run()
     assert "112" in all_text(app)
